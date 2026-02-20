@@ -1,0 +1,17 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: videobay-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: VideoBay
+      MYSQL_USER: dam
+      MYSQL_PASSWORD: Dam2526
+    ports:
+      - "3306:3306"
+    volumes:
+      - videobay_data:/var/lib/mysql
+
+volumes:
+  videobay_data:
